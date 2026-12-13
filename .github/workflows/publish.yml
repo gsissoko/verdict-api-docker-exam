@@ -26,8 +26,7 @@ jobs:
           cp .env.example .env
           mkdir -p secrets reports
           openssl rand -hex 32 > secrets/verdict_api_key
-          sudo chown 10001:10001 secrets/verdict_api_key
-          chmod 0400 secrets/verdict_api_key
+          chmod 0444 secrets/verdict_api_key
 
       - name: Run Compose integration tests
         run: ./setup.sh
