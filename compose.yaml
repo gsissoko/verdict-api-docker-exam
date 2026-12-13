@@ -1,0 +1,77 @@
+services:
+  qdrant:
+    image: ${QDRANT_IMAGE}
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - verdict-network
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/6333
+          printf 'GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+          IFS= read -r status <&3
+          [[ "$$status" == *"200"* ]]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  api:
+    image: ${API_IMAGE}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      QDRANT_URL: ${QDRANT_URL}
+      HF_HOME: ${HF_HOME}
+    secrets:
+      - verdict_api_key
+    volumes:
+      - model_cache:${HF_HOME}
+    ports:
+      - "${API_PORT}:8000"
+    networks:
+      - verdict-network
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+
+  tests:
+    profiles:
+      - test
+    image: verdict-api-tests:local
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      API_URL: http://api:8000
+      REPORT_FILE: /reports/api_test.log
+    secrets:
+      - verdict_api_key
+    volumes:
+      - ./reports:/reports
+    networks:
+      - verdict-network
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  verdict-network:
+    driver: bridge
+
+volumes:
+  qdrant_data:
+    name: ${QDRANT_VOLUME}
+  model_cache:
+    name: ${MODEL_CACHE_VOLUME}
+
+secrets:
+  verdict_api_key:
+    file: ${VERDICT_API_KEY_FILE}

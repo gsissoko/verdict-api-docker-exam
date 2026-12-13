@@ -1,0 +1,69 @@
+============================================================
+verdict-api : rapport de tests du 2026-12-11 19:09:23
+API testée : http://api:8000
+============================================================
+[SUCCESS] tests/test_api.py::test_health
+[SUCCESS] tests/test_api.py::test_classify_requires_api_key
+[SUCCESS] tests/test_api.py::test_classify_positive
+[SUCCESS] tests/test_api.py::test_classify_negative
+[SUCCESS] tests/test_api.py::test_classify_response_shape
+[SUCCESS] tests/test_api.py::test_batch_preserves_order
+[SUCCESS] tests/test_api.py::test_input_validation
+------------------------------------------------------------
+Résumé : 7 réussi(s), 0 échoué(s), 0 ignoré(s)
+
+============================================================
+verdict-api : rapport de tests du 2026-12-11 19:12:27
+API testée : http://api:8000
+============================================================
+[SUCCESS] tests/test_api.py::test_health
+[SUCCESS] tests/test_api.py::test_classify_requires_api_key
+[SUCCESS] tests/test_api.py::test_classify_positive
+[SUCCESS] tests/test_api.py::test_classify_negative
+[SUCCESS] tests/test_api.py::test_classify_response_shape
+[SUCCESS] tests/test_api.py::test_batch_preserves_order
+[SUCCESS] tests/test_api.py::test_input_validation
+------------------------------------------------------------
+Résumé : 7 réussi(s), 0 échoué(s), 0 ignoré(s)
+
+============================================================
+verdict-api : rapport de tests du 2026-12-11 19:15:47
+API testée : http://api:8000
+============================================================
+[SUCCESS] tests/test_api.py::test_health
+[SUCCESS] tests/test_api.py::test_classify_requires_api_key
+[SUCCESS] tests/test_api.py::test_classify_positive
+[SUCCESS] tests/test_api.py::test_classify_negative
+[SUCCESS] tests/test_api.py::test_classify_response_shape
+[SUCCESS] tests/test_api.py::test_batch_preserves_order
+[SUCCESS] tests/test_api.py::test_input_validation
+------------------------------------------------------------
+Résumé : 7 réussi(s), 0 échoué(s), 0 ignoré(s)
+
+============================================================
+verdict-api : rapport de tests du 2026-12-11 19:25:46
+API testée : http://api:8000
+============================================================
+[SUCCESS] tests/test_api.py::test_health
+[SUCCESS] tests/test_api.py::test_classify_requires_api_key
+[SUCCESS] tests/test_api.py::test_classify_positive
+[SUCCESS] tests/test_api.py::test_classify_negative
+[SUCCESS] tests/test_api.py::test_classify_response_shape
+[SUCCESS] tests/test_api.py::test_batch_preserves_order
+[SUCCESS] tests/test_api.py::test_input_validation
+------------------------------------------------------------
+Résumé : 7 réussi(s), 0 échoué(s), 0 ignoré(s)
+
+============================================================
+verdict-api : rapport de tests du 2026-12-11 19:30:48
+API testée : http://api:8000
+============================================================
+[SUCCESS] tests/test_api.py::test_health
+[SUCCESS] tests/test_api.py::test_classify_requires_api_key
+[SUCCESS] tests/test_api.py::test_classify_positive
+[SUCCESS] tests/test_api.py::test_classify_negative
+[SUCCESS] tests/test_api.py::test_classify_response_shape
+[SUCCESS] tests/test_api.py::test_batch_preserves_order
+[SUCCESS] tests/test_api.py::test_input_validation
+------------------------------------------------------------
+Résumé : 7 réussi(s), 0 échoué(s), 0 ignoré(s)
